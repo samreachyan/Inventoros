@@ -66,30 +66,30 @@ test('notification polling does not accumulate across Inertia navigation', async
     expect(polls).toBe(1);
 });
 
-test('language picker supports arrows, Escape, focus restoration and Arabic direction', async ({ page }) => {
+test('language picker offers only English and Khmer and supports keyboard use', async ({ page }) => {
     await page.goto('/products');
     const picker = page.locator('button[aria-haspopup="listbox"]');
     await picker.press('ArrowDown');
+    await expect(page.locator('[role="option"]')).toHaveCount(2);
     await expect(page.locator('[role="option"][lang="en"]')).toBeFocused();
     await page.keyboard.press('ArrowDown');
-    await expect(page.locator('[role="option"][lang="es"]')).toBeFocused();
+    await expect(page.locator('[role="option"][lang="km"]')).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('listbox')).toHaveCount(0);
     await expect(picker).toBeFocused();
     await picker.click();
-    await page.locator('[role="option"][lang="ar"]').click();
-    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await page.locator('[role="option"][lang="km"]').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'km');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
     await page.goto('/products');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'km');
     for (const width of [320, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     }
-    const sidebar = (await page.locator('aside').boundingBox())!;
-    const main = (await page.locator('main').boundingBox())!;
-    expect(sidebar.x).toBeGreaterThanOrEqual(main.x + main.width - 1);
     await picker.click();
     await page.locator('[role="option"][lang="en"]').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
 });
 
@@ -103,11 +103,11 @@ test('global search shortcut toggles without reopening itself', async ({ page })
 });
 
 test('switching language updates table headings without navigating away', async ({ page }) => {
-    const french = JSON.parse(readFileSync('resources/js/i18n/locales/fr.json', 'utf8'));
+    const khmer = JSON.parse(readFileSync('resources/js/i18n/locales/km.json', 'utf8'));
     await page.goto('/orders');
     await page.locator('button[aria-haspopup="listbox"]').click();
-    await page.locator('[role="option"][lang="fr"]').click();
-    await expect(page.getByRole('columnheader', { name: french.orders.customer, exact: true })).toBeVisible();
+    await page.locator('[role="option"][lang="km"]').click();
+    await expect(page.getByRole('columnheader', { name: khmer.orders.customer, exact: true })).toBeVisible();
     await page.locator('button[aria-haspopup="listbox"]').click();
     await page.locator('[role="option"][lang="en"]').click();
     await expect(page.getByRole('columnheader', { name: 'Customer', exact: true })).toBeVisible();

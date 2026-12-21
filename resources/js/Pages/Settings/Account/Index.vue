@@ -8,7 +8,7 @@ import '../../../../css/settings.css';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { availableLocales } from '@/i18n';
+import { visibleLocales } from '@/i18n';
 import { UserCircle, KeyRound, Bell, SlidersHorizontal, Building2 } from '@lucide/vue';
 
 const { t } = useI18n();
@@ -414,7 +414,7 @@ const toggles = [
                                     v-model="preferencesForm.language"
                                     :class="fieldInput"
                                 >
-                                    <option v-for="loc in availableLocales" :key="loc.code" :value="loc.code">{{ loc.name }}</option>
+                                    <option v-for="loc in visibleLocales" :key="loc.code" :value="loc.code">{{ loc.name }}</option>
                                 </select>
                                 <p v-if="preferencesForm.errors.language" id="account-language-error" :class="fieldError" role="alert">{{ preferencesForm.errors.language }}</p>
                             </div>

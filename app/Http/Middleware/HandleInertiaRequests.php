@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Middleware;
 
 use App\Domains\Approvals\Services\ApprovalService;
+use App\Domains\Currency\Support\Currencies;
 use App\Domains\Organizations\Models\Organization;
 use App\Domains\Organizations\Models\OrganizationInvitation;
 use App\Domains\Organizations\Services\OrganizationInvitationService;
@@ -157,7 +158,7 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             'currency' => $organization?->baseCurrency() ?? config('currencies.default', 'USD'),
-            'currencies' => array_keys((array) config('currencies.supported', [])),
+            'currencies' => Currencies::selectableCodes($organization?->baseCurrency()),
             'date_format' => $organization?->date_format ?: null,
             'time_format' => $organization?->time_format ?: null,
             'today' => OrganizationCalendar::today($organization)->toDateString(),

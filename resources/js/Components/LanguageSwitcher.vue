@@ -11,7 +11,7 @@ import { computed, nextTick, ref, onMounted, onUnmounted, useId } from 'vue';
 import { router, usePage } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
 import { Languages, Check, LoaderCircle } from '@lucide/vue';
-import { availableLocales, setLocale } from '@/i18n';
+import { availableLocales, visibleLocales, setLocale } from '@/i18n';
 
 const { locale, t } = useI18n();
 const page = usePage();
@@ -138,7 +138,7 @@ onUnmounted(() => {
                 class="absolute end-0 top-full mt-2 w-48 bg-surface-raised border border-border-subtle rounded-lg shadow-xl overflow-hidden z-50 max-h-80 overflow-y-auto ds-scroll"
             >
                 <button
-                    v-for="loc in availableLocales"
+                    v-for="loc in visibleLocales"
                     :key="loc.code"
                     type="button"
                     role="option"

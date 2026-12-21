@@ -23,8 +23,9 @@ final class StoreOrderRequest extends FormRequest
     use ValidatesVariantLines;
 
     /**
-     * The currencies an order can be placed in: the supported list plus the
-     * organization's own, whatever it is.
+     * The currencies an order can be placed in through validation and the API:
+     * the supported list plus the organization's own, whatever it is. The order
+     * form picker uses Currencies::selectableCodes() instead.
      *
      * @return array<int, string>
      */

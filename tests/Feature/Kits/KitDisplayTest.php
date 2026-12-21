@@ -224,7 +224,7 @@ final class KitDisplayTest extends TestCase
     public function test_every_php_locale_translates_the_pick_list_contents_label(): void
     {
         $files = glob(base_path('lang/*.json'));
-        $this->assertCount(14, $files);
+        $this->assertCount(15, $files);
 
         foreach ($files as $file) {
             $data = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
@@ -235,7 +235,7 @@ final class KitDisplayTest extends TestCase
     public function test_every_locale_has_the_kit_keys(): void
     {
         $files = glob(base_path('resources/js/i18n/locales/*.json'));
-        $this->assertCount(14, $files);
+        $this->assertCount(15, $files);
 
         foreach ($files as $file) {
             $data = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);

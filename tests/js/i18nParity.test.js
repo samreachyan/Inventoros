@@ -48,8 +48,8 @@ test('literal translation keys used by first-party UI exist in the source locale
     assert.deepEqual(missing, []);
 });
 
-test('there are 13 non-English locales to check', () => {
-    assert.equal(locales.length, 13);
+test('there are 14 non-English locales to check', () => {
+    assert.equal(locales.length, 14);
 });
 
 for (const file of locales) {

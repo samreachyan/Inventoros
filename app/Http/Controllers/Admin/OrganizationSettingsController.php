@@ -55,7 +55,7 @@ class OrganizationSettingsController extends Controller
                 'login_url' => $organization ? route('portal.login', ['organization' => $organization->slug]) : null,
             ],
             // Regional settings are picked from these lists.
-            'currencies' => collect(Currencies::currencyCodes($organization?->currency))
+            'currencies' => collect(Currencies::selectableCodes($organization?->currency))
                 ->map(fn (string $code) => ['code' => $code, 'name' => config("currencies.supported.{$code}.name") ?? $code])
                 ->values()
                 ->all(),

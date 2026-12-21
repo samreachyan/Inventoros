@@ -73,8 +73,10 @@ class OrderCurrencyTest extends TestCase
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->where('defaultCurrency', 'CAD')
-                ->where('currencies', fn ($currencies) => collect($currencies)->pluck('code')->contains('EUR')
-                    && collect($currencies)->pluck('code')->contains('CAD'))
+                ->where('currencies', fn ($currencies) => collect($currencies)->pluck('code')->contains('USD')
+                    && collect($currencies)->pluck('code')->contains('KHR')
+                    && collect($currencies)->pluck('code')->contains('CAD')
+                    && ! collect($currencies)->pluck('code')->contains('EUR'))
                 // Products carry their prices per currency so the form can
                 // prefill a line in the order's currency.
                 ->where('products.0.currency', 'CAD')

@@ -33,7 +33,7 @@ test('saved organization currency follows navigation into new forms', async ({ p
     await page.goto('/settings/organization');
     await page.getByRole('tab', { name: 'Regional Settings', exact: true }).click();
     const original = await page.locator('#currency').inputValue();
-    await page.locator('#currency').selectOption('JPY');
+    await page.locator('#currency').selectOption('KHR');
     const save = page.locator('form').filter({ has: page.locator('#currency') }).getByRole('button', { name: 'Save Changes' });
     await save.click();
     await expect(page.getByText('Regional settings updated successfully.')).toBeVisible();
@@ -44,12 +44,12 @@ test('saved organization currency follows navigation into new forms', async ({ p
         await page.locator('aside').getByRole('button', { name: /^Workspace/ }).click();
         await page.locator('aside a[href$="/customers"]').click();
         await page.locator('a[href$="/customers/create"]').first().click();
-        await expect(page.locator('#currency')).toHaveValue('JPY');
+        await expect(page.locator('#currency')).toHaveValue('KHR');
         for (const path of ['/suppliers/create', '/purchase-orders/create', '/warehouses/create']) {
             await page.goto(path);
-            await expect(page.locator('#currency')).toHaveValue('JPY');
-            await page.locator('#currency').selectOption('BRL');
-            await expect(page.locator('#currency')).toHaveValue('BRL');
+            await expect(page.locator('#currency')).toHaveValue('KHR');
+            await page.locator('#currency').selectOption('USD');
+            await expect(page.locator('#currency')).toHaveValue('USD');
         }
 
         // An existing supplier's selected currency still takes precedence.

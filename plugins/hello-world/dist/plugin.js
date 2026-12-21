@@ -153,6 +153,28 @@ var { BaseTransition: e, BaseTransitionPropsValidators: t, Comment: n, Deprecati
 		organizationProducts: "組織の商品数は{total}件です。 | 組織の商品数は{total}件です。",
 		backToDashboard: "ダッシュボードに戻る"
 	},
+	"./locales/km.json": {
+		title: "សួស្តីពិភពលោក",
+		tabLabel: "ជំរាបសួរ",
+		plugins: "កម្មវិធីជំនួយ",
+		bannerTitle: "សួស្តីពីកម្មវិធីជំនួយ Hello World",
+		pluginActive: "កម្មវិធីជំនួយសកម្ម",
+		bannerDescription: "បដានេះត្រូវបានផ្ទុកនៅពេលដំណើរការពីបណ្តុំដែលបានបង្កើតជាមុនផ្ទាល់ខ្លួនរបស់កម្មវិធីជំនួយ ដូច្នេះវាដំណើរការលើការដំឡើងដែលមិនដំណើរការ npm។",
+		managePlugins: "គ្រប់គ្រងលើទំព័រកម្មវិធីជំនួយ។",
+		version: "កំណែ {version}",
+		dismiss: "ច្រានចោល",
+		greeting: "សួស្តី {name}",
+		productGreeting: "សួស្តីផលិតផល",
+		tabDescription: "ផ្ទាំងនេះមកពីកម្មវិធីជំនួយ Hello World។ វាលេចឡើងដោយសារតែកម្មវិធីជំនួយបានដាក់សមាសភាគនៅក្នុងរន្ធដោត {slot} របស់ទំព័រផលិតផល។ ព័ត៌មានលម្អិតអំពីផលិតផលស្ថិតនៅលើផ្ទាំងទិដ្ឋភាពទូទៅ។",
+		widgetLabel: "ផលិតផលនិយាយថាជំរាបសួរ | ផលិតផលនិយាយសួស្តី",
+		openPage: "បើកទំព័រ Hello World",
+		pageDescription: "ទំព័រដែលបង្ហាញចេញពីបណ្តុំកម្មវិធីជំនួយ Hello World ។",
+		pageGreeting: "សួស្តី {name} ។",
+		anonymousGreeting: "សួស្តី នៅទីនោះ។",
+		registrationDescription: "ផ្លូវនេះត្រូវបានចុះឈ្មោះជាមួយ {phpRegistration} នៅក្នុង PHP របស់កម្មវិធីជំនួយ ហើយទំព័រនេះត្រូវបានចុះឈ្មោះជាមួយ {bundleRegistration} នៅក្នុងបណ្តុំដែលបានបង្កើតជាមុនរបស់វា។",
+		organizationProducts: "អង្គការរបស់អ្នកមានផលិតផល {total} ។ | អង្គការរបស់អ្នកមានផលិតផល {total} ។",
+		backToDashboard: "ត្រលប់ទៅផ្ទាំងគ្រប់គ្រងវិញ"
+	},
 	"./locales/ko.json": {
 		title: "헬로 월드",
 		tabLabel: "안녕하세요",

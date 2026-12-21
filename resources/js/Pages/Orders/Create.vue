@@ -52,6 +52,16 @@ const form = useForm({
     notes: '',
     items: [],
 });
+// A saved customer may still use a legacy currency; keep that value in the
+// list once selected, while new choices come from the configured list.
+const currencyOptions = computed(() => {
+    if (!form.currency || props.currencies.some((currency) => currency.code === form.currency)) {
+        return props.currencies;
+    }
+
+    return [...props.currencies, { code: form.currency, name: form.currency }];
+});
+
 const { errorSummary, errorId, fieldErrorAttrs, focusErrors } = useFormFeedback(form);
 const errorTargets = computed(() => ({
     customer_name: 'customer_name',
@@ -477,7 +487,7 @@ const fieldError = 'mt-1 text-xs text-status-danger';
                             <div>
                                 <label for="currency" :class="fieldLabel">{{ t('orderCurrency.label') }}</label>
                                 <select id="currency" v-model="form.currency" :class="fieldInput" @change="repriceLines" v-bind="fieldErrorAttrs('currency')">
-                                    <option v-for="currency in currencies" :key="currency.code" :value="currency.code">{{ currency.code }} - {{ currency.name }}</option>
+                                    <option v-for="currency in currencyOptions" :key="currency.code" :value="currency.code">{{ currency.code }} - {{ currency.name }}</option>
                                 </select>
                                 <p class="mt-1 text-xs text-text-tertiary">{{ t('orderCurrency.hint') }}</p>
                                 <p v-if="form.errors.currency" :class="fieldError" :id="errorId('currency')">{{ form.errors.currency }}</p>

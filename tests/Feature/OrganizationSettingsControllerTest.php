@@ -211,7 +211,8 @@ class OrganizationSettingsControllerTest extends TestCase
             ->get(route('settings.organization.index'))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->where('currencies', fn ($currencies) => collect($currencies)->pluck('code')->contains('EUR'))
+                ->where('currencies', fn ($currencies) => collect($currencies)->pluck('code')->contains('KHR')
+                    && ! collect($currencies)->pluck('code')->contains('EUR'))
                 ->where('timezones', fn ($zones) => collect($zones)->contains('Europe/Paris') && collect($zones)->contains('UTC'))
             );
     }

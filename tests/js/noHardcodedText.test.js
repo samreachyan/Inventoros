@@ -1,6 +1,6 @@
 // Runs with Node's built-in test runner: `npm run test:js`.
 //
-// Every word a user reads goes through vue-i18n, so all 13 translations cover
+// Every word a user reads goes through vue-i18n, so all 14 translations cover
 // every screen. This fails when a component writes English straight into its
 // template (text, placeholder/title/aria-label/label/description and similar
 // attributes, string literals in template expressions) or into a confirm() /

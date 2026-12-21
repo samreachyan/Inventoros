@@ -11,7 +11,9 @@ test.skip(!process.env.UI_UX_AUDIT, 'Run with the disposable UI audit workflow')
 test.describe.configure({ retries: 0 });
 const out = path.join(process.cwd(), 'audit-artifacts');
 const widths = [320, 375, 430, 768, 1024, 1440, 1920];
-const locales = ['en', 'es', 'fr', 'de', 'pt-BR', 'it', 'ja', 'ko', 'zh-CN', 'ar', 'ru', 'nl', 'tr', 'pl'];
+// The picker offers only these two; hidden catalogs are still covered by the
+// locale parity and plugin translation unit tests.
+const locales = ['en', 'km'];
 const manifest = () => JSON.parse(readFileSync('e2e/.auth/ui-audit.json', 'utf8'));
 
 async function inspect(page: Page, name: string, url: string, width: number, axe = false, navigate = true, axeScope?: string) {
@@ -249,7 +251,7 @@ test('runtime plugin pages and embedded components', async ({ page }) => {
     }
 });
 
-test('all supported languages across layout families', async ({ page }) => {
+test('all displayed languages across layout families', async ({ page }) => {
     test.setTimeout(20 * 60_000);
     const urls = ['/dashboard', '/products', '/products/create', '/orders', '/settings/account', '/reports'];
     await page.goto('/dashboard', { waitUntil: 'networkidle' });

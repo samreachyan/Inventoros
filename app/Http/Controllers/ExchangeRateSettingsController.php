@@ -13,6 +13,7 @@ use App\Domains\Currency\Services\ExchangeRateSynchronizer;
 use App\Domains\Currency\Services\ProviderConfigField;
 use App\Domains\Currency\Services\ProviderErrorMessage;
 use App\Domains\Currency\Services\Providers\ManualProvider;
+use App\Domains\Currency\Support\Currencies;
 use App\Domains\Currency\Support\ExchangeMath;
 use App\Domains\Organizations\Models\Organization;
 use App\Domains\Organizations\Support\OrganizationCalendar;
@@ -114,7 +115,10 @@ class ExchangeRateSettingsController extends Controller
                 ->reject(fn (string $code) => $code === $baseCurrency)
                 ->values()
                 ->all(),
-            'currencyOptions' => array_values(array_diff(array_keys((array) config('currencies.supported', [])), [$baseCurrency])),
+            'currencyOptions' => array_values(array_unique(array_diff(
+                array_merge(Currencies::selectableCodes(), $tracked),
+                [$baseCurrency],
+            ))),
             'providerCurrencies' => $registry->has($settings->provider) ? $this->rates->supportedCurrencies($settings->provider, $settings) : null,
             'frequencies' => array_keys((array) config('exchange_rates.frequencies', [])),
             'rates' => $rateRows,

@@ -11,6 +11,7 @@ use App\Domains\Catalog\Services\KitSaleService;
 use App\Domains\Catalog\Services\ProductService;
 use App\Domains\Catalog\Support\ProductSearch;
 use App\Domains\Currency\Services\OrganizationCurrencyConverter;
+use App\Domains\Currency\Support\Currencies;
 use App\Domains\Organizations\Models\Organization;
 use App\Domains\Platform\Models\ActivityLog;
 use App\Domains\Platform\Support\PluginQueryGuard;
@@ -429,7 +430,7 @@ class ProductController extends Controller
         // Load options, variants and supplier links
         $product->load(['options', 'variants', 'suppliers']);
 
-        [$currencies, $defaultCurrency] = $this->currencyOptions((int) $organizationId);
+        [$currencies, $defaultCurrency] = $this->currencyOptions((int) $organizationId, $product->currency);
 
         $productTypes = [
             ['value' => 'standard', 'label' => 'Standard Product'],
@@ -557,18 +558,23 @@ class ProductController extends Controller
 
     /**
      * The currencies the product form offers and the one it starts on: the
-     * organization's currency (as orders and purchase orders use), which is
-     * kept in the list even if it has since left the supported set.
+     * selectable list plus the organization's currency and any record
+     * currency, which stay selectable even if they have left the list.
      *
      * @return array{0: array<string, array<string, string>>, 1: string}
      */
-    private function currencyOptions(int $organizationId): array
+    private function currencyOptions(int $organizationId, ?string $current = null): array
     {
         $defaultCurrency = Organization::currencyFor($organizationId);
-        $currencies = (array) config('currencies.supported', []);
+        $supported = (array) config('currencies.supported', []);
+        $currencies = [];
+
+        foreach (Currencies::selectableCodes($current ?? $defaultCurrency) as $code) {
+            $currencies[$code] = $supported[$code] ?? ['symbol' => $code, 'name' => $code];
+        }
 
         if (! array_key_exists($defaultCurrency, $currencies)) {
-            $currencies = [$defaultCurrency => ['symbol' => $defaultCurrency, 'name' => $defaultCurrency]] + $currencies;
+            $currencies[$defaultCurrency] = $supported[$defaultCurrency] ?? ['symbol' => $defaultCurrency, 'name' => $defaultCurrency];
         }
 
         return [$currencies, $defaultCurrency];

@@ -8,6 +8,7 @@ use App\Domains\Approvals\Support\ApprovalSettings;
 use App\Domains\Catalog\Models\Product;
 use App\Domains\Catalog\Models\ProductVariant;
 use App\Domains\Catalog\Services\KitSaleService;
+use App\Domains\Currency\Support\Currencies;
 use App\Domains\Fulfillment\Services\FulfillmentDocumentService;
 use App\Domains\Fulfillment\Services\OrderShippingPanel;
 use App\Domains\Organizations\Enums\Permission;
@@ -166,7 +167,7 @@ class OrderController extends Controller
             // The order's currency: the organization's unless the user picks
             // another (the form switches to a chosen customer's currency).
             'defaultCurrency' => Organization::currencyFor((int) $organizationId),
-            'currencies' => collect(StoreOrderRequest::currencyCodes((int) $organizationId))
+            'currencies' => collect(Currencies::selectableCodes(Organization::currencyFor((int) $organizationId)))
                 ->map(fn (string $code) => ['code' => $code, 'name' => config("currencies.supported.{$code}.name") ?? $code])
                 ->values()
                 ->all(),

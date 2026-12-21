@@ -6,6 +6,16 @@ Full release notes, with the pull request behind each change, are on [GitHub Rel
 
 ## [Unreleased]
 
+### Added
+
+- **Khmer interface.** Core screens, bundled plugin pages, Laravel validation and sign-in messages, and the email and tax-billing catalogs now support Khmer (`km`). The language can be selected from the language switcher and account settings; it has no effect on the default locale.
+- **Khmer riel (KHR).** Added KHR with its riel symbol and name. The currency pickers now offer only USD and KHR; other supported currencies remain accepted for existing records and API callers.
+
+### Changed
+
+- The language switcher and account settings offer only English and Khmer. Other catalogs remain available to an existing saved preference and are still covered by the locale tests.
+- The default application timezone is now `Asia/Phnom_Penh` (UTC+7). Set `APP_TIMEZONE` in `.env` to use another IANA timezone; the test environment stays on UTC for deterministic date tests.
+
 ## [3.1.0] - 2026-12-21
 
 Four additive migrations create the scan station's tables (`scan_sessions`, `scan_session_lines`, `scans` and `scan_session_units`). There is one new scheduled command and no new permissions or settings.

@@ -51,7 +51,7 @@ class ServerFlashTranslationTest extends TestCase
     public function test_localized_server_messages_keep_keys_and_placeholders(): void
     {
         $source = json_decode(file_get_contents(lang_path('en.json')), true, flags: JSON_THROW_ON_ERROR);
-        foreach (['ar', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'nl', 'pl', 'pt-BR', 'ru', 'tr', 'zh-CN'] as $locale) {
+        foreach (['ar', 'de', 'es', 'fr', 'it', 'ja', 'km', 'ko', 'nl', 'pl', 'pt-BR', 'ru', 'tr', 'zh-CN'] as $locale) {
             $messages = json_decode(file_get_contents(lang_path($locale.'.json')), true, flags: JSON_THROW_ON_ERROR);
             foreach ($source as $key => $english) {
                 $this->assertArrayHasKey($key, $messages, $locale);

@@ -13,6 +13,7 @@ return [
     */
     'supported' => [
         'USD' => ['symbol' => '$', 'name' => 'US Dollar'],
+        'KHR' => ['symbol' => '៛', 'name' => 'Cambodian Riel'],
         'EUR' => ['symbol' => '€', 'name' => 'Euro'],
         'GBP' => ['symbol' => '£', 'name' => 'British Pound'],
         'CAD' => ['symbol' => 'C$', 'name' => 'Canadian Dollar'],
@@ -41,6 +42,17 @@ return [
         'RUB' => ['symbol' => '₽', 'name' => 'Российский рубль'],
         'HUF' => ['symbol' => 'Ft', 'name' => 'Hungarian Forint'],
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Selectable Currencies
+    |--------------------------------------------------------------------------
+    |
+    | The currencies offered in the currency pickers. The full supported list
+    | stays available for existing records, imports and API callers.
+    |
+    */
+    'selectable' => ['USD', 'KHR'],
 
     /*
     |--------------------------------------------------------------------------

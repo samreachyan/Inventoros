@@ -34,7 +34,13 @@ export const availableLocales = [
     { code: 'nl', name: 'Nederlands', flag: '\uD83C\uDDF3\uD83C\uDDF1' },
     { code: 'tr', name: 'T\u00fcrk\u00e7e', flag: '\uD83C\uDDF9\uD83C\uDDF7' },
     { code: 'pl', name: 'Polski', flag: '\uD83C\uDDF5\uD83C\uDDF1' },
+    { code: 'km', name: 'ខ្មែរ', flag: '\uD83C\uDDF0\uD83C\uDDED' },
 ]
+
+// Languages offered by the pickers. Other catalogs stay loadable so an
+// existing saved preference or a plugin can still use them.
+const visibleLocaleCodes = ['en', 'km']
+export const visibleLocales = availableLocales.filter(({ code }) => visibleLocaleCodes.includes(code))
 
 const isSupported = (locale) => availableLocales.some((item) => item.code === locale)
 const savedLocale = () => {
