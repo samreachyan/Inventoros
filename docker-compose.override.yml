@@ -1,0 +1,45 @@
+# Local-only override.
+# 1. Use the checkout's .env inside the PHP containers (the dev image is built
+#    without one, and .dockerignore excludes it).
+# 2. Turn on the Postgres and Redis profiles by default so `docker compose up`
+#    runs the full stack (app + worker + scheduler + mailpit + postgres + redis).
+
+services:
+  app:
+    volumes:
+      - ./.env:/app/.env
+    depends_on:
+      mailpit:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  worker:
+    volumes:
+      - ./.env:/app/.env
+    depends_on:
+      app:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  scheduler:
+    volumes:
+      - ./.env:/app/.env
+    depends_on:
+      app:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  postgres:
+    profiles: !reset []
+
+  redis:
+    profiles: !reset []
