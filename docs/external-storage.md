@@ -27,6 +27,39 @@ The supplied S3 disk sets `omit_acl` to true, so uploads omit object ACL headers
 for AWS Bucket owner enforced buckets and R2. Use this option on additional
 private S3 disk definitions too; access is controlled by bucket/IAM policies.
 
+## Local S3 for development with RustFS
+
+The dev `docker-compose.yml` includes [RustFS](https://github.com/rustfs/rustfs), an
+Apache-2.0 S3-compatible server, behind the `s3` profile (the supplied
+`docker-compose.override.yml` turns it on by default, like Postgres and Redis):
+
+```bash
+docker compose --profile s3 up -d      # rustfs + one-shot bucket creation
+```
+
+Add to `.env` (see the RustFS block in `.env.example`), then recreate `app`, `worker`
+and `scheduler` so they pick up the new values:
+
+```dotenv
+INVENTOROS_UPLOADS_DISK=s3
+RUSTFS_ACCESS_KEY=...            # used by RustFS and by the app
+RUSTFS_SECRET_KEY=...
+AWS_ACCESS_KEY_ID=${RUSTFS_ACCESS_KEY}
+AWS_SECRET_ACCESS_KEY=${RUSTFS_SECRET_KEY}
+AWS_DEFAULT_REGION=us-east-1
+AWS_BUCKET=inventoros
+AWS_ENDPOINT=http://rustfs:9000
+AWS_USE_PATH_STYLE_ENDPOINT=true
+```
+
+The S3 API is published on `127.0.0.1:9000` and the RustFS console on
+`127.0.0.1:9001` (change with `RUSTFS_S3_PORT` / `RUSTFS_CONSOLE_PORT`). The
+`rustfs-init` job creates the private bucket; the endpoint is the compose service
+name because the app, worker and scheduler reach it over the compose network.
+Objects are never public: the app streams them through its authenticated routes.
+Without credentials set, RustFS falls back to `rustfsadmin` / `rustfsadmin`, which
+is for local development only. Data lives in the `rustfs-data` volume.
+
 After editing configuration, run `php artisan config:cache` and
 `php artisan queue:restart` (restart long-running application servers too).
 Open **Settings > File storage** as an installation administrator and select

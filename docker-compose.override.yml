@@ -43,3 +43,13 @@ services:
 
   redis:
     profiles: !reset []
+
+  # Local S3 (RustFS) is on by default in this checkout, like postgres and redis.
+  rustfs-perms:
+    profiles: !reset []
+
+  rustfs:
+    profiles: !reset []
+
+  rustfs-init:
+    profiles: !reset []
